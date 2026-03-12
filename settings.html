@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Paramètres</h1>
+<div class="grid2">
+  <form method="post" action="{{ url_for('save_settings') }}" class="card">
+    <h3>Messages</h3>
+    <p>Variables disponibles : {nom}, {restaurant}, {date}, {heure}, {personnes}</p>
+    <label>JSON</label>
+    <textarea name="messages_json" rows="10">{{ messages | tojson(indent=2) }}</textarea>
+
+    <h3>Horaires d'ouverture</h3>
+    <p>Format par jour : ["HH:MM-HH:MM", "HH:MM-HH:MM"], ou null si fermé.</p>
+    <label>JSON</label>
+    <textarea name="hours_json" rows="10">{{ hours | tojson(indent=2) }}</textarea>
+
+    <button class="btn" type="submit">Enregistrer</button>
+  </form>
+
+  <div class="card">
+    <h3>Aide rapide</h3>
+    <ul>
+      <li>La confirmation client est envoyée en notification push après la réservation.</li>
+      <li>Les alertes staff arrivent si vous avez ouvert cette page au moins une fois et accepté les notifications.</li>
+      <li>Les modifications ici prennent effet immédiatement.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ restaurant_name }}</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="theme-color" content="#2B4C7E"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" class="logo">
+    <span class="brand-name">{{ restaurant_name }}</span>
+  </div>
+  <nav>
+    <a href="/">Réserver</a>
+    <a href="/client">Mon espace</a>
+    <a href="/admin">Admin</a>
+  </nav>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flashes">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">© {{ restaurant_name }} – Réservations en ligne</footer>
+<script>
+const vapidPublicKey = '{{ vapid_public|safe }}';
+async function urlBase64ToUint8Array(base64String){const padding='='.repeat((4-base64String.length%4)%4);const base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');const raw=atob(base64);const output=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++){output[i]=raw.charCodeAt(i);}return output;}
+async function ensureServiceWorker(){if(!('serviceWorker' in navigator)) return null;return await navigator.serviceWorker.register('/service-worker.js');}
+async function subscribePush(role, clientId){try{const reg = await ensureServiceWorker();if(!reg) return null;const sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey: await urlBase64ToUint8Array(vapidPublicKey)});const resp = await fetch('/api/subscribe', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({endpoint:sub.endpoint, keys:sub.toJSON().keys, role, client_id:clientId})});return await resp.json();}catch(e){ console.warn('Push subscribe error', e); return null; }}
+function getClientId(){const key='skob_client_id';let v=localStorage.getItem(key);if(!v){ v=crypto.randomUUID(); localStorage.setItem(key,v);}return v;}
+</script>
+</body>
+</html>

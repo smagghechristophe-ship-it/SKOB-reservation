@@ -1,0 +1,29 @@
+:root{ --primary:#2B4C7E; --accent:#B89F63; --bg:#f5f7fa; --text:#2E2E2E; }
+*{ box-sizing:border-box; font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+body{ margin:0; background:var(--bg); color:var(--text); }
+.site-header{ display:flex; justify-content:space-between; align-items:center; padding:12px 18px; background:#fff; border-bottom:1px solid #e5e7eb; position:sticky; top:0; }
+.brand{ display:flex; align-items:center; gap:10px; }
+.logo{ height:40px; width:auto; border-radius:6px; object-fit:contain; }
+.brand-name{ font-weight:700; color:var(--primary); letter-spacing:0.5px; }
+nav a{ margin-left:14px; color:var(--primary); text-decoration:none; font-weight:600; }
+.container{ max-width:1000px; margin:24px auto; padding:0 16px; }
+.card{ background:#fff; padding:16px; border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,.06); display:flex; flex-direction:column; gap:10px; }
+label{ font-weight:600; }
+input, textarea, select{ padding:10px; border:1px solid #d0d7de; border-radius:8px; }
+.row{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+.row3{ display:grid; grid-template-columns:auto 1fr auto; gap:10px; }
+.grid2{ display:grid; grid-template-columns:2fr 1fr; gap:16px; }
+.btn{ background:var(--primary); color:#fff; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; }
+.btn.small{ padding:6px 10px; font-size:0.9rem; }
+.btn.outline{ background:#fff; color:var(--primary); border:1px solid var(--primary); }
+.table{ width:100%; border-collapse:collapse; background:#fff; }
+.table th, .table td{ padding:10px; border-bottom:1px solid #e5e7eb; vertical-align:top; }
+.flashes{ margin-bottom:12px; }
+.flash{ padding:10px; border-radius:8px; margin:6px 0; }
+.flash.success{ background:#e7f7ef; color:#0d6832; }
+.flash.error{ background:#fde8e8; color:#8a1c1c; }
+.footer{ text-align:center; padding:20px; color:#6b7280; }
+.hint{ color:#6b7280; margin-top:10px; }
+.toolbar{ display:flex; gap:8px; margin-bottom:10px; }
+.list{ display:flex; flex-direction:column; gap:10px; }
+@media(max-width:900px){ .grid2{ grid-template-columns:1fr; } .row{ grid-template-columns:1fr; } }

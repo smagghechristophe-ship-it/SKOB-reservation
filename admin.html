@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Administration</h1>
+<div class="toolbar">
+  <a class="btn outline" href="/admin/settings">Paramètres</a>
+  <a class="btn outline" href="/admin/logout">Se déconnecter</a>
+</div>
+<table class="table">
+  <thead>
+    <tr>
+      <th>#</th><th>Client</th><th>Date/heure</th><th>Pers.</th><th>Statut</th><th>Message</th><th>Répondre</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for r in reservations %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.nom }}<br><small>{{ r.telephone or '' }}</small></td>
+      <td>{{ r.date.strftime('%d/%m/%Y') }}<br>{{ r.heure.strftime('%H:%M') }}</td>
+      <td>{{ r.personnes }}</td>
+      <td>
+        <form method="post" action="{{ url_for('repondre', rid=r.id) }}" class="inline">
+          <select name="statut" disabled>
+            <option>{{ r.statut }}</option>
+          </select>
+        </form>
+      </td>
+      <td>{{ r.message or '' }}</td>
+      <td>
+        <form method="post" action="{{ url_for('repondre', rid=r.id) }}" class="inline">
+          <input name="reponse" placeholder="Réponse au client"/>
+          <button class="btn small" type="submit">Envoyer</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<script>(async()=>{ await subscribePush('staff', 'STAFF'); })();</script>
+{% endblock %}

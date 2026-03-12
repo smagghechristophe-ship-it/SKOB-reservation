@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Mon espace</h1>
+<p>Historique de vos réservations et messages.</p>
+<div class="list">
+  {% for r in reservations %}
+  <div class="card">
+    <div class="row3">
+      <div><strong>#{{ r.id }}</strong></div>
+      <div>{{ r.date.strftime('%d/%m/%Y') }} {{ r.heure.strftime('%H:%M') }}</div>
+      <div>{{ r.personnes }} pers</div>
+    </div>
+    <div><strong>{{ r.nom }}</strong> — {{ r.message or '' }}</div>
+    <div>Statut : <strong>{{ r.statut }}</strong></div>
+  </div>
+  {% else %}
+  <div class="card">Aucune réservation pour l'instant.</div>
+  {% endfor %}
+</div>
+<script>(async()=>{ const cid=getClientId(); await subscribePush('client', cid); })();</script>
+{% endblock %}
